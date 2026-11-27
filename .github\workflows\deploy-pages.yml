@@ -1,0 +1,42 @@
+# 自訂 GitHub Pages 部署：保留 .well-known 等「點」開頭的檔案
+# （GitHub 內建部署會把它們過濾掉，Android 就讀不到 assetlinks.json）
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 打包網站（包含 .well-known）
+        run: |
+          tar --dereference --hard-dereference \
+            --exclude=./.git --exclude=./.github \
+            -cvf "$RUNNER_TEMP/artifact.tar" -C . .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
