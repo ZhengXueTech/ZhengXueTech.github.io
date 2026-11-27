@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "tw.zhengxuetech.remote",
+        "sha256_cert_fingerprints": ["8D:5C:55:E6:7F:4C:35:A8:47:F4:C1:B6:8F:61:D4:3D:6B:A0:E3:0A:40:37:C2:18:C3:66:BD:80:DE:23:20:3B"]
+      }
+    }]
