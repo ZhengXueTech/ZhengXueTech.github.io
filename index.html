@@ -7,7 +7,7 @@
 <title>何政學</title>
 <meta name="author" content="何政學">
 <!-- 本站開放搜尋引擎收錄。規則：不放任何學生的姓名、照片或個資。 -->
-<meta name="description" content="何政學｜新北市立中正國中生活科技教師。技術工具化，教學人本化。學思創客、學思無人機模擬器、Maker 檔案檢視器。">
+<meta name="description" content="何政學｜新北市立中正國中生活科技教師。技術工具化，教學人本化。學思創客、平衡科學玩具、太空梭雷切模型、無人機模擬器、PowerTech 工具箱、Maker 檔案檢視器。">
 <!-- © 2026 新北市立中正國中何政學教師｜授權：CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -55,7 +55,10 @@ section{padding-block:40px;border-top:1px solid var(--line)}
 section h2{font-family:var(--f-name);font-weight:900;font-size:28px;margin:4px 0 20px;letter-spacing:.06em}
 
 /* 作品 */
-.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
+.works{display:flex;flex-direction:column;gap:36px}
+.works .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
+.grp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 14px;font-size:18px;font-weight:700}
+.grp-h small{font-weight:400;font-size:14px;color:var(--mute)}
 .card{display:flex;flex-direction:column;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;min-width:0;transition:border-color .15s,transform .15s}
 a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -195,15 +198,39 @@ footer a{text-underline-offset:3px}
 // 作品清單：以後新增作品只要在這裡加一筆
 // status: 'live' 已上線（可點）／'soon' 準備上架
 const WORKS = [
-  { tag: '品牌', brand: true, title: '學思創客', desc: '雷切平衡玩具 STEAM 課程：平衡鳥、平衡太空站，從國中到國小都能做。', url: 'https://sites.google.com/view/xuemmaker/', status: 'live' },
+  { group: '學思創客作品', sub: '雷切 STEAM 課程，切下來就能組、能玩、能教' },
+  { tag: '品牌', brand: true, title: '學思創客', desc: '雷切平衡玩具與太空梭模型的 STEAM 課程：從找重心、插接組裝到發射模擬，國小到國中都能做。', url: 'https://sites.google.com/view/xuemmaker/', status: 'live' },
   { tag: '課程', title: '平衡科學玩具世界', desc: '老鷹、鵜鶘、國際太空站三件雷切平衡玩具：3D 組裝圖、重心模擬、AR 平衡挑戰，附雷切檔與紙板原型。', url: '/balance-toys/', status: 'live' },
-  { tag: '模擬器', title: '學思無人機模擬器', desc: '免安裝的網頁無人機訓練平台，含 11 關飛行訓練、足球無人機與多人版本。', url: 'https://sites.google.com/view/xuerobot', status: 'live' },
+  { tag: '課程', title: '太空梭雷切模型', desc: '3D 分步組裝、插銷分離練習、發射模擬，可下載教具版與學生版雷切檔（3 mm 板）。', url: '/shuttle/', status: 'live' },
+
+  { group: '教學工具', sub: '課堂和比賽遇到的問題，做成打開就能用的網頁' },
+  { tag: '模擬器', title: '學思無人機模擬器', desc: 'NEWDRONE v3：瀏覽器直接飛的 3D 無人機模擬器，鍵盤、觸控、遊戲搖桿和遙控器都能用，課堂與體驗活動適用。', url: '/drone-training_v3/', status: 'live' },
+  { tag: '工具', title: 'PowerTech 工具箱', desc: '清道達人網頁藍牙遙控器、PS2 小車配置台等 PowerTech 教學與競賽工具。', url: '/powertech/', status: 'live' },
   { tag: '工具', title: '足球無人機燈框工具箱', desc: '設計尾燈燈框、檢查模型、下載就能 3D 列印；還有燈條焊點實驗室和大家的作品牆。電腦和手機都能用。', url: '/drone-ledframe/', status: 'live' },
   { tag: '工具', title: 'Maker 檔案檢視器', desc: '3D 列印（STL、3MF）和雷切（SVG、DXF）一頁切換：尺寸、重量、自動排盤、切割時間、閉合檢查，匯出上機檔。', url: '/xuesimaker/viewer/', status: 'live' },
+  { tag: '工具', title: 'Web Media Tools', desc: '在瀏覽器裡錄影、截圖、螢幕錄製和剪輯影片，不用安裝軟體。', url: '/web-media-tools_2/', status: 'live' },
+  { tag: '工具', title: '多功能圖片與影片處理工具', desc: '圖片裁切、合併、分割等處理，打開瀏覽器就能用。', url: '/flipbook_tool/', status: 'live' },
+
+  { group: '互動體驗', sub: '展覽、校慶攤位和課堂上的互動網頁' },
+  { tag: '導覽', wide: true, title: '中正國中 3D 校園導覽', desc: '在瀏覽器裡逛 3D 的中正國中校園。', url: '/ccjhs-map/', status: 'live' },
+  { tag: '遊戲', title: '文藝復興畫家猜謎遊戲', desc: '看名畫猜畫家，附排行榜；校慶體驗攤位使用。', url: '/renaissance-art-quiz_V2/', status: 'live' },
+  { tag: '體驗', title: '文藝復興自拍機', desc: '用鏡頭拍照，套上文藝復興風格的名畫相框。', url: '/Renaissance_Selfie/', status: 'live' },
+  { tag: '體驗', title: '手勢控制粒子系統', desc: '用鏡頭偵測手勢，即時控制畫面上的粒子特效（中正專屬版）。', url: '/gesture_system/', status: 'live' },
+  { tag: '遊戲', title: '俄羅斯方塊', desc: '經典方塊遊戲，教學用的網頁遊戲範例。', url: '/tetris/', status: 'live' },
+
+  { group: '教學網站' },
   { tag: '教學網', wide: true, title: '何老師科技課', desc: '七到九年級生活科技與資訊課的課程、專題與工具，學生上課的入口。', url: 'https://sites.google.com/view/techxinfor/%E9%A6%96%E9%A0%81', status: 'live' },
 ];
 const box = document.getElementById('workList');
+let grid = null;
 for (const w of WORKS) {
+  if (w.group) {   // 分區標題：之後的卡片都放進這一區
+    const sec = document.createElement('div'); sec.className = 'grp';
+    const h = document.createElement('h3'); h.className = 'grp-h'; h.textContent = w.group;
+    if (w.sub) { const sm = document.createElement('small'); sm.textContent = w.sub; h.appendChild(sm); }
+    grid = document.createElement('div'); grid.className = 'grid';
+    sec.append(h, grid); box.appendChild(sec); continue;
+  }
   const live = w.status === 'live';
   const el = document.createElement(live ? 'a' : 'div');
   el.className = 'card' + (live ? '' : ' soon') + (w.brand || w.wide ? ' feature' : '');
@@ -214,7 +241,7 @@ for (const w of WORKS) {
   const h = document.createElement('h3'); h.textContent = w.title;
   const p = document.createElement('p'); p.textContent = w.desc;
   const go = document.createElement('span'); go.className = 'go'; go.textContent = live ? '開啟 →' : '準備上架';
-  el.append(top, h, p, go); box.appendChild(el);
+  el.append(top, h, p, go); (grid || box).appendChild(el);
 }
 </script>
 

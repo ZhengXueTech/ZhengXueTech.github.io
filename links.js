@@ -12,4 +12,6 @@ const LINKS = {
   "print":  "https://zhengxuetech.github.io/xuesimaker/viewer/#print",
   "laser":  "https://zhengxuetech.github.io/xuesimaker/viewer/#laser",
   "ledframe": "https://zhengxuetech.github.io/drone-ledframe/",
+  "fly":    "https://zhengxuetech.github.io/drone-training_v3/",
+  "map":    "https://zhengxuetech.github.io/ccjhs-map/",
 };
