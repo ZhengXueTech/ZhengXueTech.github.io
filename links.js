@@ -14,4 +14,6 @@ const LINKS = {
   "ledframe": "https://zhengxuetech.github.io/drone-ledframe/",
   "fly":    "https://zhengxuetech.github.io/drone-training_v3/",
   "map":    "https://zhengxuetech.github.io/ccjhs-map/",
+  "light":  "https://zhengxuetech.github.io/xuesimaker/light-painting/",
+  "lightbox": "https://zhengxuetech.github.io/xuesimaker/light-painting/#box",
 };
