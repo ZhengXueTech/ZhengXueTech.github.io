@@ -16,4 +16,6 @@ const LINKS = {
   "map":    "https://zhengxuetech.github.io/ccjhs-map/",
   "light":  "https://zhengxuetech.github.io/xuesimaker/light-painting/",
   "lightbox": "https://zhengxuetech.github.io/xuesimaker/light-painting/#box",
+  "flip":   "https://zhengxuetech.github.io/xuesimaker/flipbook/",
+  "flipbook": "https://sites.google.com/view/zhengxueflipbook",
 };
